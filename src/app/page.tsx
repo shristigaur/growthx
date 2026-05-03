@@ -1,65 +1,52 @@
-import Image from "next/image";
+import Header from '@/components/Header';
+import Hero from '@/components/Hero';
+import Services from '@/components/Services';
+import Footer from '@/components/Footer';
+import Contact from '@/components/Contact';
+import AuthPopup from '@/components/AuthPopup';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <AuthPopup />
+      <main className="flex-grow">
+        <Hero />
+        <Services />
+        <section id="about" className="relative scroll-mt-24 overflow-hidden py-24">
+          <div className="absolute left-8 top-16 h-40 w-40 rounded-[48px] bg-[#eee8ff] blur-xl" />
+          <div className="max-w-7xl mx-auto grid items-center gap-12 px-4 md:grid-cols-2">
+            <div className="relative min-h-[420px]">
+              <div className="float-slow absolute left-2 top-20 h-72 w-72 rounded-[80px] bg-[#ebe5ff]" />
+              <div className="float-medium absolute left-24 top-28 rounded-[30px] bg-white p-8 shadow-[0_22px_60px_rgba(38,52,95,0.12)]">
+                <div className="mb-6 flex gap-6 text-3xl text-[#1d8dff]">
+                  <span>f</span>
+                  <span>t</span>
+                  <span className="text-[#f04ab8]">◎</span>
+                </div>
+                <div className="h-32 w-72 rounded-[28px] bg-linear-to-br from-[#fff7dc] to-[#ffd8ef]" />
+              </div>
+              <div className="pulse-soft absolute bottom-2 right-12 h-44 w-44 rounded-full bg-gradient-to-br from-[#fff2ba] to-[#ff9d32]" />
+            </div>
+            <div>
+              <p className="mb-4 text-sm font-black text-[#ff6b00]">Something about us</p>
+              <h2 className="max-w-xl text-4xl font-black leading-tight text-[#253566] md:text-6xl">
+                We made a promise increasing your business&apos;s ability to succeed
+              </h2>
+              <div className="mt-10 grid gap-5">
+                <div className="float-fast rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(38,52,95,0.08)]">
+                  <p className="font-black text-[#253566]">World best search engine optimizers.</p>
+                </div>
+                <div className="float-medium rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(38,52,95,0.08)]">
+                  <p className="font-black text-[#253566]">Creative campaigns that keep moving.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <Contact />
       </main>
+      <Footer />
     </div>
   );
 }
